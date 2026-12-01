@@ -4,34 +4,131 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --border: #dddddd;
+      --link: #0000ee;
+      --link-visited: #551a8b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --text: #e6e6e6;
+        --muted: #888888;
+        --border: #333333;
+        --link: #6699ff;
+        --link-visited: #b388ff;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 18px;
+      font-weight: normal;
+      line-height: 1.55;
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+
+    header {
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    header .site-title {
+      font-weight: normal;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    nav a {
+      margin-left: 1rem;
+      font-size: 0.95rem;
+    }
+
+    a {
+      color: var(--link);
+    }
+
+    a:visited {
+      color: var(--link-visited);
+    }
+
+    h1, h2, h3, strong, b, th {
+      font-weight: normal;
+    }
+
+    h1, h2, h3 {
+      font-size: 1.2rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin-top: 0;
+    }
+
+    .post-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+    }
+
+    .post-list li {
+      margin-bottom: 0.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: baseline;
+    }
+
+    .post-date {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.6rem;
+      text-align: left;
+    }
+
+    hr {
+      display: none;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
   <script>
-  MathJax = {
-    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
-  };
-</script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-</head>
-<body>
-  <header>
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav>
-      <a href="{{ '/' | relative_url }}">Accueil</a>
-      {% for path in site.header_pages %}
-        {% assign p = site.pages | where: "path", path | first %}
-        {% if p %}
-          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-        {% endif %}
-      {% endfor %}
-    </nav>
-  </header>
-
-  <main>
-    {{ content }}
-  </main>
-
-  <footer>
-    {{ site.title }} — L1 Physique, Université Paris Cité
-  </footer>
-</body>
-</html>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'],
