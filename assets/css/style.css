@@ -27,6 +27,7 @@ body {
   color: var(--text);
   font-family: "Times New Roman", Times, Georgia, serif;
   font-size: 18px;
+  font-weight: normal;
   line-height: 1.55;
   max-width: 650px;
   margin: 0 auto;
@@ -34,8 +35,6 @@ body {
 }
 
 header {
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.75rem;
   margin-bottom: 2rem;
   display: flex;
   justify-content: space-between;
@@ -45,7 +44,7 @@ header {
 }
 
 header .site-title {
-  font-weight: bold;
+  font-weight: normal;
   text-decoration: none;
   color: var(--text);
 }
@@ -63,9 +62,12 @@ a:visited {
   color: var(--link-visited);
 }
 
+h1, h2, h3, strong, b, th {
+  font-weight: normal;
+}
+
 h1, h2, h3 {
   font-size: 1.2rem;
-  font-weight: bold;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
 }
@@ -108,20 +110,12 @@ th, td {
   text-align: left;
 }
 
-th {
-  font-weight: bold;
-}
-
 hr {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 2rem 0;
+  display: none;
 }
 
 footer {
   margin-top: 3rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
   font-size: 0.85rem;
   color: var(--muted);
 }
