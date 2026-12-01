@@ -1,5 +1,7 @@
 title: Kevin Anh Khoa Lai
-description: Welcome 
-theme: minima
-header_pages: 
+description: L1 Physique - Université Paris Cité
+baseurl: ""
+url: "https://9fanter.github.io"
+markdown: kramdown
+header_pages:
   - examens.md
